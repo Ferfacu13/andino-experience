@@ -16,7 +16,6 @@
             --primary-green: #15803d;
             --primary-hover: #166534;
             --sky-blue: #0284c7;
-            --accent-gold: #d97706;
             --border-light: #e2e8f0;
             --radius-lg: 16px;
             --radius-md: 12px;
@@ -26,18 +25,8 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        html { scroll-behavior: smooth; }
         body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
-
-        /* Canvas del efecto destello en el cursor */
-        #cursor-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 9999;
-        }
 
         /* Barra Superior */
         .top-bar {
@@ -66,36 +55,37 @@
         .logo-btn {
             background: none;
             border: none;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
             color: var(--text-main);
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 8px;
-            transition: var(--transition);
+            text-decoration: none;
         }
         .logo-btn span { color: var(--primary-green); }
-        .logo-btn:hover { transform: scale(1.02); }
 
         nav { display: flex; gap: 1.5rem; align-items: center; }
         nav a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.95rem; transition: var(--transition); }
         nav a:hover { color: var(--primary-green); }
 
-        .nav-actions { display: flex; align-items: center; gap: 1rem; }
+        .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
         .btn-custom-exp { background: var(--sky-blue); color: white; border: none; padding: 9px 18px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: var(--transition); }
         .btn-custom-exp:hover { background: #0369a1; }
 
-        .btn-wa { background: #25d366; color: white; text-decoration: none; padding: 9px 18px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; transition: var(--transition); }
+        .btn-wa { background: #25d366; color: white; text-decoration: none; padding: 9px 18px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
         .btn-wa:hover { background: #1da851; }
+
+        .mobile-menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-main); }
 
         /* Hero */
         .hero {
             position: relative;
             height: 75vh;
             min-height: 500px;
-            background: linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600') center/cover no-repeat;
+            background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600') center/cover no-repeat;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -105,109 +95,127 @@
         }
 
         .hero-content { max-width: 850px; }
-        .hero-title { font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
-        .hero-subtitle { font-size: 1.2rem; margin-bottom: 2rem; font-weight: 500; text-shadow: 0 1px 5px rgba(0,0,0,0.3); }
+        .hero-title { font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+        .hero-subtitle { font-size: 1.15rem; margin-bottom: 2rem; font-weight: 500; text-shadow: 0 1px 5px rgba(0,0,0,0.4); }
 
         .hero-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-        .btn-main { background: var(--primary-green); color: white; padding: 14px 30px; text-decoration: none; border-radius: var(--radius-sm); font-weight: 700; font-size: 1rem; transition: var(--transition); }
+        .btn-main { background: var(--primary-green); color: white; padding: 14px 28px; text-decoration: none; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.95rem; transition: var(--transition); }
         .btn-main:hover { background: var(--primary-hover); transform: translateY(-2px); }
 
         /* General Section Layout */
-        .section-container { max-width: 1200px; margin: 0 auto; padding: 5rem 1.5rem; }
-        .section-header { text-align: center; margin-bottom: 3.5rem; }
-        .section-title { font-size: 2.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem; }
-        .section-subtitle { color: var(--text-muted); font-size: 1.05rem; }
+        .section-container { max-width: 1200px; margin: 0 auto; padding: 4.5rem 1.5rem; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-title { font-size: 2.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem; }
+        .section-subtitle { color: var(--text-muted); font-size: 1rem; }
 
         /* Expediciones Grid */
-        .expeditions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .expeditions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
         .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); display: flex; flex-direction: column; }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.15); }
-        .card-img-wrapper { position: relative; height: 240px; overflow: hidden; }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.12); }
+        .card-img-wrapper { position: relative; height: 230px; overflow: hidden; }
         .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-        .card:hover .card-img-wrapper img { transform: scale(1.08); }
-        .badge-date { position: absolute; top: 12px; right: 12px; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); color: #fbbf24; font-size: 0.8rem; font-weight: 700; padding: 5px 14px; border-radius: 20px; }
+        .card:hover .card-img-wrapper img { transform: scale(1.06); }
+        .badge-date { position: absolute; top: 12px; right: 12px; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); color: #fbbf24; font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; }
         
-        .card-body { padding: 1.75rem; display: flex; flex-direction: column; flex-grow: 1; }
-        .card-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem; }
-        .card-desc { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem; flex-grow: 1; }
+        .card-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .card-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.25rem; flex-grow: 1; }
         .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 1rem; }
-        .card-level { font-size: 0.85rem; font-weight: 700; color: var(--primary-green); background: rgba(21, 128, 61, 0.1); padding: 4px 10px; border-radius: 12px; }
+        .card-level { font-size: 0.8rem; font-weight: 700; color: var(--primary-green); background: rgba(21, 128, 61, 0.1); padding: 4px 10px; border-radius: 12px; }
 
         /* Quiénes Somos */
-        .about-section { background: #ffffff; border-y: 1px solid var(--border-light); }
+        .about-section { background: #ffffff; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
         .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-        .about-text h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-main); }
-        .about-text p { color: var(--text-muted); margin-bottom: 1.2rem; font-size: 1rem; }
-        .about-img { width: 100%; height: 400px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+        .about-text h3 { font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-main); }
+        .about-text p { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.98rem; }
+        .about-img { width: 100%; height: 380px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
 
         /* Equipo */
-        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
-        .team-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 2rem; text-align: center; box-shadow: var(--shadow); transition: var(--transition); }
-        .team-card:hover { transform: translateY(-5px); }
-        .team-avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin: 0 auto 1.2rem; border: 3px solid var(--primary-green); }
-        .team-name { font-size: 1.2rem; font-weight: 800; }
-        .team-role { font-size: 0.9rem; color: var(--primary-green); font-weight: 700; margin-bottom: 0.8rem; }
-        .team-handle { text-decoration: none; color: var(--sky-blue); font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 4px; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.75rem; }
+        .team-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.75rem; text-align: center; box-shadow: var(--shadow); transition: var(--transition); }
+        .team-card:hover { transform: translateY(-4px); }
+        .team-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; border: 3px solid var(--primary-green); }
+        .team-name { font-size: 1.15rem; font-weight: 800; }
+        .team-role { font-size: 0.85rem; color: var(--primary-green); font-weight: 700; margin-bottom: 0.6rem; }
+        .team-handle { text-decoration: none; color: var(--sky-blue); font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px; }
 
-        /* Instagram Feed Interactivo */
-        .insta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+        /* Instagram Feed */
+        .insta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
         .insta-card { position: relative; aspect-ratio: 1/1; border-radius: var(--radius-md); overflow: hidden; text-decoration: none; box-shadow: var(--shadow); }
         .insta-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
         .insta-overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.75); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; padding: 1rem; text-align: center; }
-        .insta-card:hover img { transform: scale(1.1); }
+        .insta-card:hover img { transform: scale(1.08); }
         .insta-card:hover .insta-overlay { opacity: 1; }
 
         /* FAQs */
         .faq-accordion { max-width: 800px; margin: 0 auto; }
-        .faq-item { background: white; border: 1px solid var(--border-light); border-radius: var(--radius-sm); margin-bottom: 1rem; overflow: hidden; }
-        .faq-question { width: 100%; padding: 1.25rem; text-align: left; background: none; border: none; font-size: 1.05rem; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .faq-answer { padding: 0 1.25rem 1.25rem; color: var(--text-muted); font-size: 0.95rem; display: none; }
+        .faq-item { background: white; border: 1px solid var(--border-light); border-radius: var(--radius-sm); margin-bottom: 0.85rem; overflow: hidden; }
+        .faq-question { width: 100%; padding: 1.1rem 1.25rem; text-align: left; background: none; border: none; font-size: 1rem; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; padding: 0 1.25rem; color: var(--text-muted); font-size: 0.92rem; }
+        .faq-item.active .faq-answer { max-height: 200px; padding: 0 1.25rem 1.1rem; }
 
         /* Footer */
-        footer { background: #0f172a; color: #94a3b8; padding: 4rem 1.5rem 2rem; border-top: 1px solid var(--border-light); }
-        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.5rem; margin-bottom: 3rem; }
-        .footer-col h4 { color: white; font-size: 1.1rem; margin-bottom: 1rem; }
-        .footer-col p, .footer-col a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; display: block; margin-bottom: 0.5rem; }
+        footer { background: #0f172a; color: #94a3b8; padding: 3.5rem 1.5rem 2rem; border-top: 1px solid var(--border-light); }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-bottom: 2.5rem; }
+        .footer-col h4 { color: white; font-size: 1rem; margin-bottom: 0.85rem; }
+        .footer-col p, .footer-col a { color: #94a3b8; text-decoration: none; font-size: 0.88rem; display: block; margin-bottom: 0.4rem; }
         .footer-col a:hover { color: white; }
-        .footer-bottom { text-align: center; border-top: 1px solid #1e293b; padding-top: 2rem; font-size: 0.85rem; }
+        .footer-bottom { text-align: center; border-top: 1px solid #1e293b; padding-top: 1.5rem; font-size: 0.82rem; }
 
-        /* Modal Sumar Expedición */
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
-        .modal-content { background: white; border-radius: var(--radius-lg); padding: 2.5rem; max-width: 500px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-        .form-group { margin-bottom: 1.2rem; }
-        .form-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; }
-        .form-group input, .form-group textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.95rem; }
-        .btn-submit { width: 100%; background: var(--primary-green); color: white; border: none; padding: 12px; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; }
+        /* Modal */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: var(--radius-lg); padding: 2rem; max-width: 480px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.35rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.9rem; }
+        .btn-submit { width: 100%; background: var(--primary-green); color: white; border: none; padding: 11px; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; transition: var(--transition); }
+        .btn-submit:hover { background: var(--primary-hover); }
 
         @media (max-width: 768px) {
-            .hero-title { font-size: 2.2rem; }
-            .about-content { grid-template-columns: 1fr; }
-            nav { display: none; }
+            header { padding: 0.85rem 1rem; }
+            .hero-title { font-size: 2.1rem; }
+            .about-content { grid-template-columns: 1fr; gap: 2rem; }
+            .mobile-menu-toggle { display: block; }
+            
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1.25rem;
+                border-bottom: 1px solid var(--border-light);
+                box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            }
+            nav.active { display: flex; }
+            .nav-actions { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Canvas para el efecto destello de nieve/cursor -->
-    <canvas id="cursor-canvas"></canvas>
-
     <div class="top-bar">
         🏔️ Próximas Salidas Patagonia 2026 — Reservas abiertas con cupos limitados
     </div>
 
-    <!-- Header con Menú Completo -->
+    <!-- Header -->
     <header>
-        <button class="logo-btn" onclick="scrollToSection('hero')">
+        <a href="#hero" class="logo-btn">
             🏔️ ANDINO <span>EXPERIENCE</span>
-        </button>
+        </a>
 
-        <nav>
-            <a href="#quienes-somos" onclick="scrollToSection('quienes-somos')">Quiénes Somos</a>
-            <a href="#expediciones" onclick="scrollToSection('expediciones')">Expediciones 2026</a>
-            <a href="#equipo" onclick="scrollToSection('equipo')">Equipo</a>
-            <a href="#instagram" onclick="scrollToSection('instagram')">Galería IG</a>
-            <a href="#faqs" onclick="scrollToSection('faqs')">FAQs</a>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+
+        <nav id="nav-menu">
+            <a href="#quienes-somos" onclick="closeMobileMenu()">Quiénes Somos</a>
+            <a href="#expediciones" onclick="closeMobileMenu()">Expediciones 2026</a>
+            <a href="#equipo" onclick="closeMobileMenu()">Equipo</a>
+            <a href="#instagram" onclick="closeMobileMenu()">Galería IG</a>
+            <a href="#faqs" onclick="closeMobileMenu()">FAQs</a>
         </nav>
 
         <div class="nav-actions">
@@ -225,7 +233,7 @@
             <p class="hero-subtitle">Guiados profesionales, logística integral y máxima seguridad en el Volcán Lanín, Domuyo y cordón andino.</p>
             <div class="hero-buttons">
                 <a href="#expediciones" class="btn-main">Explorar Salidas 2026</a>
-                <button class="btn-custom-exp" style="padding: 14px 24px; font-size: 1rem;" onclick="openModal()">Solicitar Salida a Medida</button>
+                <button class="btn-custom-exp" style="padding: 14px 24px; font-size: 0.95rem;" onclick="openModal()">Solicitar Salida a Medida</button>
             </div>
         </div>
     </section>
@@ -244,7 +252,7 @@
         </div>
     </section>
 
-    <!-- Expediciones con FOTOS REALES de cada montaña -->
+    <!-- Expediciones -->
     <section class="section-container" id="expediciones">
         <div class="section-header">
             <h2 class="section-title">Próximas Expediciones 2026</h2>
@@ -252,26 +260,26 @@
         </div>
 
         <div class="expeditions-grid">
-            <!-- Volcán Lanín - FOTO REAL -->
+            <!-- Volcán Lanín -->
             <div class="card">
                 <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1620023812836-e822d64024c0?w=800" alt="Volcán Lanín Foto Real">
+                    <img src="https://images.unsplash.com/photo-1620023812836-e822d64024c0?w=800" alt="Volcán Lanín">
                     <span class="badge-date">Octubre 2026</span>
                 </div>
                 <div class="card-body">
                     <h3 class="card-title">Ascenso Volcán Lanín (3.776m)</h3>
-                    <p class="card-desc">Foto real del gigante cónico neuquino. Travesía de 2 días con noche en refugio y ascenso técnico con grampones hacia la cumbre.</p>
+                    <p class="card-desc">Travesía de 2 días con noche en refugio y ascenso técnico con grampones hacia la cumbre del gigante cónico neuquino.</p>
                     <div class="card-footer">
                         <span class="card-level">Dificultad: Alta</span>
-                        <a href="https://wa.me/5492995799337?text=Hola!%20Quisiera%20reservar%20lugar%20para%20el%20Volcan%20Lanin" target="_blank" class="btn-wa" style="padding: 6px 14px; font-size: 0.85rem;">Reservar</a>
+                        <a href="https://wa.me/5492995799337?text=Hola!%20Quisiera%20reservar%20lugar%20para%20el%20Volcan%20Lanin" target="_blank" class="btn-wa" style="padding: 6px 12px; font-size: 0.8rem;">Reservar</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Volcán Domuyo - FOTO REAL -->
+            <!-- Volcán Domuyo -->
             <div class="card">
                 <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800" alt="Volcán Domuyo Foto Real">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800" alt="Volcán Domuyo">
                     <span class="badge-date">Noviembre 2026</span>
                 </div>
                 <div class="card-body">
@@ -279,30 +287,30 @@
                     <p class="card-desc">Conocido como el "Techo de la Patagonia". Una expedición andina exigente de 4 días en el remoto norte de Neuquén.</p>
                     <div class="card-footer">
                         <span class="card-level">Dificultad: Muy Alta</span>
-                        <a href="https://wa.me/5492995799337?text=Hola!%20Quisiera%20info%20para%20el%20Volcan%20Domuyo" target="_blank" class="btn-wa" style="padding: 6px 14px; font-size: 0.85rem;">Reservar</a>
+                        <a href="https://wa.me/5492995799337?text=Hola!%20Quisiera%20info%20para%20el%20Volcan%20Domuyo" target="_blank" class="btn-wa" style="padding: 6px 12px; font-size: 0.8rem;">Reservar</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Cerro Tromen - FOTO REAL -->
+            <!-- Cerro Tromen -->
             <div class="card">
                 <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1544198365-f5d60b6d8190?w=800" alt="Cerro Tromen Foto Real">
+                    <img src="https://images.unsplash.com/photo-1544198365-f5d60b6d8190?w=800" alt="Cerro Tromen">
                     <span class="badge-date">Diciembre 2026</span>
                 </div>
                 <div class="card-body">
-                    <h3 class="card-title">Travesía & Cumbre Cerro Tromen (3.978m)</h3>
-                    <p class="card-desc">Ambiente volcánico impactante dentro del Parque Provincial Tromen. Una oportunidad perfecta para iniciarse en cumbres de casi 4.000 metros.</p>
+                    <h3 class="card-title">Travesía Cerro Tromen (3.978m)</h3>
+                    <p class="card-desc">Ambiente volcánico impactante dentro del Parque Provincial Tromen. Ideal para iniciarse en cumbres de casi 4.000 metros.</p>
                     <div class="card-footer">
                         <span class="card-level">Dificultad: Media-Alta</span>
-                        <a href="https://wa.me/5492995799337?text=Hola!%20Quisiera%20info%20para%20el%20Cerro%20Tromen" target="_blank" class="btn-wa" style="padding: 6px 14px; font-size: 0.85rem;">Reservar</a>
+                        <a href="https://wa.me/5492995799337?text=Hola!%20Quisiera%20info%20para%20el%20Cerro%20Tromen" target="_blank" class="btn-wa" style="padding: 6px 12px; font-size: 0.8rem;">Reservar</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Equipo Guiado REAL -->
+    <!-- Equipo -->
     <section class="section-container" id="equipo" style="padding-top: 0;">
         <div class="section-header">
             <h2 class="section-title">Nuestro Equipo de Montaña</h2>
@@ -311,21 +319,21 @@
 
         <div class="team-grid">
             <div class="team-card">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Juan Benigni Guía" class="team-avatar">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Juan Benigni" class="team-avatar">
                 <div class="team-name">Juan Benigni</div>
                 <div class="team-role">Guía Principal de Montaña</div>
                 <a href="https://www.instagram.com/juanbenigni/" target="_blank" class="team-handle">📸 @juanbenigni</a>
             </div>
 
             <div class="team-card">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400" alt="Maca Cid Asistente" class="team-avatar">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400" alt="Maca Cid" class="team-avatar">
                 <div class="team-name">Maca Cid</div>
                 <div class="team-role">Asistente de Expedición</div>
                 <a href="https://www.instagram.com/macabcid/" target="_blank" class="team-handle">📸 @macabcid</a>
             </div>
 
             <div class="team-card">
-                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400" alt="Julia Borovick Asistente" class="team-avatar">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400" alt="Julia Borovick" class="team-avatar">
                 <div class="team-name">Julia Borovick</div>
                 <div class="team-role">Asistente de Expedición</div>
                 <a href="https://www.instagram.com/juliaborovick/" target="_blank" class="team-handle">📸 @juliaborovick</a>
@@ -333,8 +341,8 @@
         </div>
     </section>
 
-    <!-- Crossover con Instagram Feed -->
-    <section class="section-container" id="instagram" style="background: #ffffff; border-y: 1px solid var(--border-light);">
+    <!-- Instagram Feed -->
+    <section class="section-container" id="instagram" style="background: #ffffff; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
         <div class="section-header">
             <h2 class="section-title">Últimas Expediciones en Instagram</h2>
             <p class="section-subtitle">Seguinos en <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" style="color: var(--sky-blue); font-weight: 700;">@andinoexperienceok</a> para ver el día a día</p>
@@ -342,28 +350,28 @@
 
         <div class="insta-grid">
             <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" class="insta-card">
-                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500" alt="Post IG 1">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500" alt="Cumbre en el Lanín">
                 <div class="insta-overlay">
                     <p style="font-weight: 800;">❤️ 342  💬 28</p>
                     <p style="font-size: 0.85rem; margin-top: 5px;">Cumbre en el Lanín 🏔️✨</p>
                 </div>
             </a>
             <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" class="insta-card">
-                <img src="https://images.unsplash.com/photo-1620023812836-e822d64024c0?w=500" alt="Post IG 2">
+                <img src="https://images.unsplash.com/photo-1620023812836-e822d64024c0?w=500" alt="Noche de refugio">
                 <div class="insta-overlay">
                     <p style="font-weight: 800;">❤️ 512  💬 41</p>
                     <p style="font-size: 0.85rem; margin-top: 5px;">Noche de refugio en la Patagonia 🌌</p>
                 </div>
             </a>
             <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" class="insta-card">
-                <img src="https://images.unsplash.com/photo-1544198365-f5d60b6d8190?w=500" alt="Post IG 3">
+                <img src="https://images.unsplash.com/photo-1544198365-f5d60b6d8190?w=500" alt="Prácticas de grampones">
                 <div class="insta-overlay">
                     <p style="font-weight: 800;">❤️ 289  💬 19</p>
                     <p style="font-size: 0.85rem; margin-top: 5px;">Prácticas de grampones & piolet ⛏️</p>
                 </div>
             </a>
             <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" class="insta-card">
-                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=500" alt="Post IG 4">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=500" alt="Rumbo al Domuyo">
                 <div class="insta-overlay">
                     <p style="font-weight: 800;">❤️ 620  💬 53</p>
                     <p style="font-size: 0.85rem; margin-top: 5px;">Equipo completo rumbo al Domuyo 🎒</p>
@@ -372,7 +380,7 @@
         </div>
     </section>
 
-    <!-- FAQs Interactivas -->
+    <!-- FAQs -->
     <section class="section-container" id="faqs">
         <div class="section-header">
             <h2 class="section-title">Preguntas Frecuentes (FAQs)</h2>
@@ -382,8 +390,8 @@
         <div class="faq-accordion">
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    ¿Necesito experiencia previa para subir al Volcán Lanín o Domuyo?
-                    <span>+</span>
+                    <span>¿Necesito experiencia previa para subir al Volcán Lanín o Domuyo?</span>
+                    <span class="faq-icon">+</span>
                 </button>
                 <div class="faq-answer">
                     Para el Volcán Lanín no se requiere experiencia técnica previa con grampones, pero sí una excelente condición física aeróbica. Para el Domuyo recomendamos haber realizado trekkings intensos de varios días previamente.
@@ -392,8 +400,8 @@
 
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    ¿Qué equipo personal debo llevar?
-                    <span>+</span>
+                    <span>¿Qué equipo personal debo llevar?</span>
+                    <span class="faq-icon">+</span>
                 </button>
                 <div class="faq-answer">
                     Te brindamos la lista exacta de indumentaria por capas (abrigo, impermeables, botas de montaña). El equipo técnico específico (casco, grampones, piolet) se coordina y alquila de ser necesario.
@@ -402,8 +410,8 @@
 
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    ¿Cómo se realiza la reserva de cupo?
-                    <span>+</span>
+                    <span>¿Cómo se realiza la reserva de cupo?</span>
+                    <span class="faq-icon">+</span>
                 </button>
                 <div class="faq-answer">
                     La reserva se realiza abonando una seña inicial del 30% mediante transferencia bancaria. El saldo restante se liquida semanas antes de la salida.
@@ -421,10 +429,10 @@
             </div>
             <div class="footer-col">
                 <h4>Navegación</h4>
-                <a href="#quienes-somos" onclick="scrollToSection('quienes-somos')">Quiénes Somos</a>
-                <a href="#expediciones" onclick="scrollToSection('expediciones')">Próximas Salidas</a>
-                <a href="#equipo" onclick="scrollToSection('equipo')">Nuestro Equipo</a>
-                <a href="#faqs" onclick="scrollToSection('faqs')">FAQs</a>
+                <a href="#quienes-somos">Quiénes Somos</a>
+                <a href="#expediciones">Próximas Salidas</a>
+                <a href="#equipo">Nuestro Equipo</a>
+                <a href="#faqs">FAQs</a>
             </div>
             <div class="footer-col">
                 <h4>Contacto Directo</h4>
@@ -438,24 +446,24 @@
         </div>
     </footer>
 
-    <!-- Modal Sumar Expedición / Consulta a Medida -->
-    <div class="modal" id="modal-expedicion">
+    <!-- Modal -->
+    <div class="modal" id="modal-expedicion" onclick="handleModalClick(event)">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 style="font-size: 1.3rem; font-weight: 800;">Sumar o Solicitar Expedición</h3>
-                <button onclick="closeModal()" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">✕</button>
+                <h3 style="font-size: 1.25rem; font-weight: 800;">Sumar o Solicitar Expedición</h3>
+                <button onclick="closeModal()" style="background:none; border:none; font-size: 1.4rem; cursor:pointer;">✕</button>
             </div>
             <form onsubmit="submitForm(event)">
                 <div class="form-group">
-                    <label>Tu Nombre y Apellido</label>
+                    <label for="form-name">Tu Nombre y Apellido</label>
                     <input type="text" id="form-name" required placeholder="Ej: Santiago Fernández">
                 </div>
                 <div class="form-group">
-                    <label>Montaña o Destino deseado</label>
+                    <label for="form-mountain">Montaña o Destino deseado</label>
                     <input type="text" id="form-mountain" required placeholder="Ej: Lanín, Domuyo, Tronador...">
                 </div>
                 <div class="form-group">
-                    <label>Cantidad de Personas / Mensaje</label>
+                    <label for="form-msg">Cantidad de Personas / Mensaje</label>
                     <textarea id="form-msg" rows="3" required placeholder="Contanos tu fecha estimada o experiencia previa..."></textarea>
                 </div>
                 <button type="submit" class="btn-submit">Enviar Consulta por WhatsApp 💬</button>
@@ -463,25 +471,52 @@
         </div>
     </div>
 
-    <!-- Scripts de Interactividad y Efecto Destello Cursor -->
     <script>
-        // Scroll Suave
-        function scrollToSection(id) {
-            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        // Menú Móvil
+        function toggleMobileMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+        function closeMobileMenu() {
+            document.getElementById('nav-menu').classList.remove('active');
         }
 
-        // FAQs Desplegables
+        // FAQs Acordeón
         function toggleFaq(btn) {
-            const answer = btn.nextElementSibling;
-            const isVisible = answer.style.display === 'block';
-            answer.style.display = isVisible ? 'none' : 'block';
-            btn.querySelector('span').innerText = isVisible ? '+' : '-';
+            const currentItem = btn.parentElement;
+            const isOpen = currentItem.classList.contains('active');
+            
+            // Cerrar todas las FAQs abiertas
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.faq-icon').innerText = '+';
+            });
+
+            // Abrir la seleccionada si no estaba abierta
+            if (!isOpen) {
+                currentItem.classList.add('active');
+                btn.querySelector('.faq-icon').innerText = '-';
+            }
         }
 
         // Modal
-        function openModal() { document.getElementById('modal-expedicion').style.display = 'flex'; }
-        function closeModal() { document.getElementById('modal-expedicion').style.display = 'none'; }
+        function openModal() {
+            document.getElementById('modal-expedicion').classList.add('active');
+        }
+        function closeModal() {
+            document.getElementById('modal-expedicion').classList.remove('active');
+        }
+        function handleModalClick(e) {
+            if (e.target.id === 'modal-expedicion') {
+                closeModal();
+            }
+        }
 
+        // Cerrar con tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Envío de Formulario a WhatsApp
         function submitForm(e) {
             e.preventDefault();
             const name = document.getElementById('form-name').value;
@@ -492,59 +527,6 @@
             window.open(`https://wa.me/5492995799337?text=${encodeURIComponent(text)}`, '_blank');
             closeModal();
         }
-
-        // --- EFECTO DE CURSOR CON DESTELLOS DE NIEVE ---
-        const canvas = document.getElementById('cursor-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        window.addEventListener('mousemove', (e) => {
-            for (let i = 0; i < 3; i++) {
-                particles.push({
-                    x: e.clientX,
-                    y: e.clientY,
-                    size: Math.random() * 4 + 1,
-                    speedX: (Math.random() - 0.5) * 1.5,
-                    speedY: (Math.random() - 0.5) * 1.5,
-                    opacity: 1,
-                    color: Math.random() > 0.5 ? '#ffffff' : '#38bdf8'
-                });
-            }
-        });
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particles.length; i++) {
-                let p = particles[i];
-                p.x += p.speedX;
-                p.y += p.speedY;
-                p.opacity -= 0.025;
-
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, p.opacity);
-                ctx.fillStyle = p.color;
-                ctx.shadowBlur = 8;
-                ctx.shadowColor = p.color;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-
-                if (p.opacity <= 0) {
-                    particles.splice(i, 1);
-                    i--;
-                }
-            }
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
     </script>
 </body>
 </html>
