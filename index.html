@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andino Experience | Expediciones Guiadas en la Patagonia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --border: rgba(255, 255, 255, 0.1);
+            --primary: #2fae60;
+            --primary-hover: #279952;
+            --accent-gold: #e5a93c;
+            --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+
+        /* Announcement Bar */
+        .top-bar {
+            background: rgba(47, 174, 96, 0.15);
+            border-bottom: 1px solid rgba(47, 174, 96, 0.3);
+            color: #4ade80;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 8px;
+        }
+
+        /* Header Navigation */
+        header {
+            background: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-title { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; color: #fff; }
+        .logo-title span { color: var(--primary); }
+
+        .nav-actions { display: flex; align-items: center; gap: 1rem; }
+        .btn-insta {
+            background: var(--insta-gradient);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .btn-insta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .btn-wa {
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .btn-wa:hover { background: #1da851; transform: translateY(-1px); }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 70vh;
+            min-height: 450px;
+            background: linear-gradient(rgba(13, 17, 23, 0.4), rgba(13, 17, 23, 0.95)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1.5rem;
+        }
+
+        .hero-content { max-width: 800px; }
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .hero-title { font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+        .hero-subtitle { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+        .hero-cta-group { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        /* Section Containers */
+        .container { max-width: 1200px; margin: 0 auto; padding: 4rem 1.5rem; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .section-subtitle { color: var(--text-muted); font-size: 1rem; }
+
+        /* Expediciones Grid */
+        .expeditions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { transform: translateY(-6px); border-color: rgba(47, 174, 96, 0.5); }
+        .card-img-wrapper { position: relative; height: 220px; overflow: hidden; }
+        .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .card:hover .card-img-wrapper img { transform: scale(1.08); }
+        .badge-date {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(8px);
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(229, 169, 60, 0.3);
+        }
+        .card-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; flex-grow: 1; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 1rem; }
+        .card-info { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* Team Section */
+        .team-section { background: rgba(22, 27, 34, 0.5); padding: 4rem 1.5rem; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+        .team-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .team-avatar { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; border: 2px solid var(--primary); }
+        .team-name { font-size: 1.1rem; font-weight: 700; }
+        .team-role { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 0.5rem; }
+        .team-handle { color: var(--text-muted); font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+        .team-handle:hover { color: #fff; }
+
+        /* Instagram Crossover Feed Section */
+        .insta-feed-section { padding: 4rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+        .insta-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+        .insta-profile-info { display: flex; align-items: center; gap: 12px; }
+        .insta-badge { background: var(--insta-gradient); padding: 2px; border-radius: 50%; }
+        .insta-badge img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--bg-dark); display: block; }
+        
+        .insta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+        .insta-post {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            text-decoration: none;
+        }
+        .insta-post img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .insta-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 17, 23, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 1rem;
+            text-align: center;
+        }
+        .insta-post:hover img { transform: scale(1.1); }
+        .insta-post:hover .insta-overlay { opacity: 1; }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--border); padding: 3rem 1.5rem 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+        .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: #fff; }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.1rem; }
+            header { padding: 1rem; }
+            .logo-title { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        🏔️ Próximas salidas Patagonia 2026 — ¡Cupos limitados por expedición!
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-title">ANDINO <span>EXPERIENCE</span></div>
+        </div>
+        <div class="nav-actions">
+            <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" class="btn-insta">
+                📸 @andinoexperienceok
+            </a>
+            <a href="https://wa.me/5492995799337?text=Hola!%20Quisiera%20informaci%C3%B3n%20sobre%20las%20pr%C3%B3ximas%20expediciones" target="_blank" class="btn-wa">
+                💬 WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Guiados Profesionales de Montaña</span>
+            <h1 class="hero-title">Conectá con la inmensidad de la Patagonia</h1>
+            <p class="hero-subtitle">Expediciones guiadas, trekking de alta montaña y cumbre en los picos más emblemáticos de la región con la máxima seguridad.</p>
+            <div class="hero-cta-group">
+                <a href="#expediciones" class="btn-primary">Ver Próximas Salidas 2026</a>
+                <a href="https://wa.me/5492995799337" target="_blank" class="btn-wa" style="padding: 12px 24px;">Consultar Salida Personalizada</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container" id="expediciones">
+        <div class="section-header">
+            <h2 class="section-title">Próximas Salidas Patagonia 2026</h2>
+            <p class="section-subtitle">Elegí tu próximo desafío. Todas las expediciones incluyen guía profesional y asistencia constante.</p>
+        </div>
+
+        <div class="expeditions-grid">
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1544198365-f5d60b6d8190?w=600" alt="Volcán Lanín">
+                    <span class="badge-date">Octubre 2026</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Ascenso Volcán Lanín (3.776m)</h3>
+                    <p class="card-desc">Una de las experiencias de alta montaña más icónicas de la Patagonia. 2 días de travesía exigente hacia la cumbre.</p>
+                    <div class="card-footer">
+                        <span class="card-info">🏔️ Exigencia: Alta</span>
+                        <a href="https://wa.me/5492995799337?text=Hola!%20Quisiera%20info%20del%20Volcan%20Lanin" target="_blank" class="btn-wa" style="padding: 6px 12px; font-size: 0.8rem;">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="Volcán Domuyo">
+                    <span class="badge-date">Noviembre 2026</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Expedición Volcán Domuyo (4.707m)</h3>
+                    <p class="card-desc">El Techo de la Patagonia. Una verdadera travesía andina en el norte neuquino para montañistas decididos.</p>
+                    <div class="card-footer">
+                        <span class="card-info">🏔️ Exigencia: Muy Alta</span>
+                        <a href="https://wa.me/5492995799337?text=Hola!%20Quisiera%20info%20del%20Volcan%20Domuyo" target="_blank" class="btn-wa" style="padding: 6px 12px; font-size: 0.8rem;">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600" alt="Trekking Cerro Tromen">
+                    <span class="badge-date">Diciembre 2026</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Travesía & Cumbre Cerro Tromen</h3>
+                    <p class="card-desc">Paisajes volcánicos únicos, lagunas y senderos patagónicos increíbles. Ideal para iniciación en altitud.</p>
+                    <div class="card-footer">
+                        <span class="card-info">🏔️ Exigencia: Media</span>
+                        <a href="https://wa.me/5492995799337?text=Hola!%20Quisiera%20info%20del%20Cerro%20Tromen" target="_blank" class="btn-wa" style="padding: 6px 12px; font-size: 0.8rem;">Reservar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="team-section">
+        <div class="section-header">
+            <h2 class="section-title">Nuestro Equipo en la Montaña</h2>
+            <p class="section-subtitle">Profesionalismo, seguridad y pasión por el montañismo.</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300" alt="Juan Benigni" class="team-avatar">
+                <div class="team-name">Juan Benigni</div>
+                <div class="team-role">Guía Principal de Montaña</div>
+                <a href="https://www.instagram.com/juanbenigni/" target="_blank" class="team-handle">📸 @juanbenigni</a>
+            </div>
+
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300" alt="Maca Cid" class="team-avatar">
+                <div class="team-name">Maca Cid</div>
+                <div class="team-role">Asistente de Expedición</div>
+                <a href="https://www.instagram.com/macabcid/" target="_blank" class="team-handle">📸 @macabcid</a>
+            </div>
+
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300" alt="Julia Borovick" class="team-avatar">
+                <div class="team-name">Julia Borovick</div>
+                <div class="team-role">Asistente de Expedición</div>
+                <a href="https://www.instagram.com/juliaborovick/" target="_blank" class="team-handle">📸 @juliaborovick</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Crossover Section -->
+    <section class="insta-feed-section">
+        <div class="insta-header">
+            <div class="insta-profile-info">
+                <div class="insta-badge">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=150" alt="Andino Experience Logo">
+                </div>
+                <div>
+                    <h3 style="font-size: 1.2rem; font-weight: 800;">@andinoexperienceok</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Viví el día a día de nuestras expediciones en Instagram</p>
+                </div>
+            </div>
+            <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" class="btn-insta">
+                Seguir en Instagram ↗
+            </a>
+        </div>
+
+        <div class="insta-grid">
+            <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" class="insta-post">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400" alt="Post Instagram 1">
+                <div class="insta-overlay">Ver foto y reels en Instagram 📸</div>
+            </a>
+            <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" class="insta-post">
+                <img src="https://images.unsplash.com/photo-1544198365-f5d60b6d8190?w=400" alt="Post Instagram 2">
+                <div class="insta-overlay">Ver foto y reels en Instagram 📸</div>
+            </a>
+            <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" class="insta-post">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400" alt="Post Instagram 3">
+                <div class="insta-overlay">Ver foto y reels en Instagram 📸</div>
+            </a>
+            <a href="https://www.instagram.com/andinoexperienceok/" target="_blank" class="insta-post">
+                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=400" alt="Post Instagram 4">
+                <div class="insta-overlay">Ver foto y reels en Instagram 📸</div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="https://www.instagram.com/andinoexperienceok/" target="_blank">Instagram Oficial</a>
+            <a href="https://wa.me/5492995799337" target="_blank">Contacto WhatsApp</a>
+        </div>
+        <p>&copy; 2026 Andino Experience. Expediciones Guiadas por la Montaña. Neuquén / Patagonia Argentina.</p>
+    </footer>
+
+</body>
+</html>
